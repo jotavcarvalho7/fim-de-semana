@@ -1,0 +1,245 @@
+:root {
+  --night: #3d2f5b;
+  --night-deep: #2a2040;
+  --sky-top: #5b4b8a;
+  --cream: #fff6d5;
+  --sun: #ffe6a8;
+  --pink: #ff7aa2;
+  --card: #fff1f4;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  background: var(--night);
+  color: var(--cream);
+  font-family: 'Pixelify Sans', ui-monospace, monospace;
+  -webkit-font-smoothing: none;
+  /* A Pixelify Sans junta "fi" numa ligadura que parece "A": desliga ligaduras e alternativas. */
+  font-variant-ligatures: none;
+  font-feature-settings: 'liga' 0, 'clig' 0, 'calt' 0;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#app {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(var(--sky-top), var(--night) 70%);
+}
+
+/* Moldura com a mesma proporção do jogo; tudo dentro dela escala junto (cqw). */
+#frame {
+  position: relative;
+  aspect-ratio: var(--game-w) / var(--game-h);
+  width: min(100vw, calc(100dvh * var(--game-w) / var(--game-h)));
+  container-type: inline-size;
+  overflow: hidden;
+}
+
+#stage {
+  position: absolute;
+  inset: 0;
+}
+
+#stage canvas {
+  image-rendering: pixelated;
+}
+
+#ui {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: calc(env(safe-area-inset-top) + 9cqw) 6cqw calc(env(safe-area-inset-bottom) + 12cqw);
+  pointer-events: none;
+  text-align: center;
+}
+
+.title {
+  text-shadow: 0 0.6cqw 0 var(--night-deep);
+}
+
+.kicker {
+  font-size: 4.4cqw;
+  letter-spacing: 0.08em;
+  color: var(--sun);
+}
+
+h1 {
+  margin-top: 2cqw;
+  font-size: 11.5cqw;
+  font-weight: 700;
+  line-height: 0.95;
+}
+
+.sub {
+  margin-top: 3cqw;
+  font-size: 4.6cqw;
+  opacity: 0.9;
+}
+
+.btn {
+  pointer-events: auto;
+  min-height: 44px;
+  padding: 3cqw 6cqw;
+  font: inherit;
+  font-size: 5.6cqw;
+  font-weight: 600;
+  color: var(--night);
+  background: var(--sun);
+  border: 0.9cqw solid var(--night-deep);
+  border-radius: 0;
+  box-shadow: 0 1.4cqw 0 var(--night-deep);
+  cursor: pointer;
+  animation: bob 1.2s steps(2) infinite;
+}
+
+.btn:active {
+  transform: translateY(1.2cqw);
+  box-shadow: 0 0.2cqw 0 var(--night-deep);
+  animation: none;
+}
+
+.btn:focus-visible {
+  outline: 0.8cqw dashed var(--cream);
+  outline-offset: 1cqw;
+}
+
+@keyframes bob {
+  50% {
+    transform: translateY(-0.8cqw);
+  }
+}
+
+/* Cartão da contagem regressiva */
+#teaser {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 6cqw;
+  background: rgb(42 32 64 / 0.55);
+  opacity: 0;
+  transition: opacity 0.25s steps(4);
+}
+
+#teaser.open {
+  opacity: 1;
+}
+
+#teaser[hidden] {
+  display: none;
+}
+
+.card {
+  width: 100%;
+  padding: 7cqw 6cqw 6cqw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3cqw;
+  text-align: center;
+  color: var(--night);
+  background: var(--card);
+  border: 0.9cqw solid var(--night-deep);
+  box-shadow: 0 1.6cqw 0 var(--night-deep);
+  transform: translateY(4cqw);
+  transition: transform 0.25s steps(4);
+}
+
+#teaser.open .card {
+  transform: none;
+}
+
+.card > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3cqw;
+}
+
+.card [hidden] {
+  display: none;
+}
+
+.px-heart {
+  width: 14cqw;
+  height: 14cqw;
+  animation: beat 1s steps(2) infinite;
+}
+
+@keyframes beat {
+  50% {
+    transform: scale(1.15);
+  }
+}
+
+.card h2 {
+  font-size: 8cqw;
+  font-weight: 700;
+}
+
+.card p {
+  font-size: 4.8cqw;
+}
+
+.card .small {
+  font-size: 4cqw;
+  opacity: 0.75;
+}
+
+.countdown {
+  display: flex;
+  gap: 2cqw;
+}
+
+.countdown > div {
+  min-width: 15cqw;
+  padding: 2cqw 1cqw;
+  display: flex;
+  flex-direction: column;
+  background: #ffd6e0;
+  border: 0.6cqw solid var(--night-deep);
+}
+
+.countdown b {
+  font-size: 8cqw;
+  line-height: 1;
+}
+
+.countdown span {
+  font-size: 3.2cqw;
+}
+
+.hint {
+  padding: 2.5cqw 3cqw;
+  font-size: 3.8cqw !important;
+  background: #fff;
+  border: 0.5cqw dashed var(--night);
+}
+
+.btn-small {
+  font-size: 4.6cqw;
+  padding: 2cqw 5cqw;
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .px-heart {
+    animation: none;
+  }
+}
