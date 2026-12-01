@@ -245,6 +245,39 @@ h1 {
   animation: none;
 }
 
+/* Botão de som, sempre por cima de tudo */
+.sound {
+  position: absolute;
+  top: calc(env(safe-area-inset-top) + 3cqw);
+  right: 3cqw;
+  z-index: 3;
+  width: max(44px, 11cqw);
+  height: max(44px, 11cqw);
+  display: grid;
+  place-items: center;
+  padding: 0;
+  color: var(--cream);
+  background: rgb(42 32 64 / 0.45);
+  border: 0.6cqw solid rgb(255 246 213 / 0.5);
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.sound svg {
+  width: 55%;
+  height: 55%;
+}
+
+.sound[aria-pressed='true'] .off,
+.sound[aria-pressed='false'] .on {
+  display: none;
+}
+
+.sound:focus-visible {
+  outline: 0.8cqw dashed var(--cream);
+  outline-offset: 0.6cqw;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .btn,
   .px-heart {

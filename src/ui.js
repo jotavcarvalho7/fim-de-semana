@@ -1,12 +1,26 @@
 import { START } from './config.js';
+import { createMusic } from './audio/music.js';
 
 const $ = (id) => document.getElementById(id);
 const pad = (n) => String(n).padStart(2, '0');
 
 export function setupUI() {
   const teaser = $('teaser');
+  const music = createMusic();
+  const sound = $('sound');
+
+  const showSound = () => {
+    sound.setAttribute('aria-pressed', String(!music.muted));
+    sound.setAttribute('aria-label', music.muted ? 'Ligar a música' : 'Desligar a música');
+  };
+  showSound();
+  sound.addEventListener('click', () => {
+    music.toggle();
+    showSound();
+  });
 
   $('start').addEventListener('click', () => {
+    music.start();
     teaser.hidden = false;
     requestAnimationFrame(() => teaser.classList.add('open'));
   });
