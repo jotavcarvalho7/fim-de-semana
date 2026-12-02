@@ -9,6 +9,10 @@
   color-scheme: dark;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -276,6 +280,255 @@ h1 {
 .sound:focus-visible {
   outline: 0.8cqw dashed var(--cream);
   outline-offset: 0.6cqw;
+}
+
+/* ── Mapa ── */
+#map-ui {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.map-top {
+  position: absolute;
+  top: calc(env(safe-area-inset-top) + 3cqw);
+  left: 3cqw;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2.4cqw;
+}
+
+.tabs,
+.map-row {
+  display: flex;
+  gap: 1.6cqw;
+  pointer-events: auto;
+}
+
+.tab {
+  min-height: 44px;
+  padding: 0 3.6cqw;
+  font: inherit;
+  font-size: 4.6cqw;
+  font-weight: 600;
+  color: var(--night);
+  background: #e2d9ee;
+  border: 0.7cqw solid var(--night-deep);
+  border-radius: 0;
+  box-shadow: 0 1cqw 0 var(--night-deep);
+  cursor: pointer;
+}
+
+.tab[aria-selected='true'] {
+  background: var(--sun);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.2cqw;
+  min-height: 36px;
+  padding: 0 2.6cqw;
+  font: inherit;
+  font-size: 4cqw;
+  color: var(--night);
+  background: rgb(255 246 213 / 0.94);
+  border: 0.6cqw solid var(--night-deep);
+  border-radius: 0;
+}
+
+.chip svg {
+  width: 4cqw;
+  height: 4cqw;
+}
+
+.chip-btn {
+  cursor: pointer;
+}
+
+.toast {
+  position: absolute;
+  left: 50%;
+  bottom: calc(env(safe-area-inset-bottom) + 5cqw);
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 88%;
+  padding: 2.6cqw 4cqw;
+  font-size: 4.2cqw;
+  text-align: center;
+  color: var(--cream);
+  background: var(--night-deep);
+  border: 0.6cqw solid var(--cream);
+}
+
+/* ── Cartão da fase e álbum ── */
+.sheet {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  background: rgb(42 32 64 / 0.5);
+}
+
+.sheet-card {
+  position: relative;
+  width: 100%;
+  max-height: 86%;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 6cqw 5cqw calc(env(safe-area-inset-bottom) + 6cqw);
+  display: flex;
+  flex-direction: column;
+  gap: 2.8cqw;
+  color: var(--night);
+  background: var(--card);
+  border-top: 0.9cqw solid var(--night-deep);
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.sheet-kicker {
+  font-size: 3.6cqw;
+  letter-spacing: 0.04em;
+  opacity: 0.7;
+}
+
+.sheet-card h2 {
+  padding-right: 10cqw;
+  font-size: 7cqw;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.sheet-card p {
+  font-size: 4.4cqw;
+  line-height: 1.35;
+}
+
+.sheet-card .small {
+  font-size: 3.8cqw;
+  opacity: 0.75;
+}
+
+.place {
+  font-size: 4cqw;
+  color: #6c4fa0;
+}
+
+.mission {
+  padding: 3cqw;
+  background: #fff;
+  border: 0.5cqw dashed var(--night);
+}
+
+.mission b {
+  font-size: 3.4cqw;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #c2457a;
+}
+
+.x {
+  position: absolute;
+  z-index: 1; /* textos com opacidade criam camada própria e cobriam o botão */
+  top: 2cqw;
+  right: 2cqw;
+  width: 44px;
+  height: 44px;
+  font: inherit;
+  font-size: 8cqw;
+  line-height: 1;
+  color: var(--night);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 2.8cqw;
+}
+
+.row {
+  display: flex;
+  gap: 2.4cqw;
+}
+
+.row .btn {
+  flex: 1;
+}
+
+.sheet .btn {
+  animation: none;
+  font-size: 5cqw;
+  text-align: center;
+}
+
+label.btn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.btn-ghost {
+  background: #fff;
+}
+
+.photo {
+  width: 100%;
+  max-height: 40vh;
+  object-fit: cover;
+  border: 0.7cqw solid var(--night-deep);
+}
+
+.done-badge {
+  align-self: flex-start;
+  padding: 1cqw 2.6cqw;
+  font-size: 3.6cqw !important;
+  color: #fff;
+  background: #3f9a6a;
+}
+
+.album-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3.4cqw;
+}
+
+.polaroid {
+  padding: 2cqw 2cqw 3cqw;
+  font: inherit;
+  text-align: left;
+  color: var(--night);
+  background: #fff;
+  border: 0.5cqw solid var(--night-deep);
+  box-shadow: 0 1cqw 0 var(--night-deep);
+  cursor: pointer;
+}
+
+.polaroid:nth-child(odd) {
+  transform: rotate(-1.5deg);
+}
+
+.polaroid:nth-child(even) {
+  transform: rotate(1.5deg);
+}
+
+.polaroid img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.polaroid span {
+  display: block;
+  margin-top: 1.6cqw;
+  font-size: 3.4cqw;
+  line-height: 1.2;
 }
 
 @media (prefers-reduced-motion: reduce) {

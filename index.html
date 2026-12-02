@@ -74,6 +74,69 @@
           </div>
         </section>
 
+        <!-- Mapa: abas dos dias, progresso e álbum -->
+        <div id="map-ui" hidden>
+          <div class="map-top">
+            <div class="tabs" role="tablist" aria-label="Dia">
+              <button class="tab" type="button" role="tab" data-day="sab" aria-selected="true">sábado</button>
+              <button class="tab" type="button" role="tab" data-day="dom" aria-selected="false">domingo</button>
+            </div>
+            <div class="map-row">
+              <span class="chip" id="progress"></span>
+              <button class="chip chip-btn" id="open-album" type="button">álbum</button>
+            </div>
+          </div>
+          <p id="toast" class="toast" role="status" hidden></p>
+        </div>
+
+        <!-- Cartão da fase -->
+        <section id="sheet" class="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="ph-title">
+          <div class="sheet-card">
+            <button class="x" id="sheet-close" type="button" aria-label="Fechar">×</button>
+            <p class="sheet-kicker" id="ph-kicker"></p>
+            <h2 id="ph-title"></h2>
+            <a id="ph-place" class="place" target="_blank" rel="noopener"></a>
+            <p id="ph-text"></p>
+            <div class="mission">
+              <b>missão da foto</b>
+              <p id="ph-mission"></p>
+            </div>
+
+            <div id="ph-todo" class="stack">
+              <label class="btn" id="ph-pick">
+                tirar a foto
+                <input type="file" accept="image/*" id="ph-file" hidden />
+              </label>
+              <div id="ph-preview" class="stack" hidden>
+                <img id="ph-img" class="photo" alt="Foto escolhida para a fase" />
+                <div class="row">
+                  <button id="ph-retake" class="btn btn-ghost" type="button">outra</button>
+                  <button id="ph-done" class="btn" type="button">concluir fase</button>
+                </div>
+              </div>
+            </div>
+
+            <div id="ph-finished" class="stack" hidden>
+              <p class="done-badge">fase concluída</p>
+              <img id="ph-photo" class="photo" alt="Foto da fase" />
+              <p class="small" id="ph-when"></p>
+              <button id="ph-save" class="btn btn-ghost" type="button">salvar no celular</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Álbum -->
+        <section id="album" class="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="album-title">
+          <div class="sheet-card album-card">
+            <button class="x" id="album-close" type="button" aria-label="Fechar">×</button>
+            <h2 id="album-title">nosso álbum</h2>
+            <p id="album-sub" class="small"></p>
+            <div id="album-grid" class="album-grid"></div>
+            <p id="album-empty" class="small" hidden>As fotos das fases aparecem aqui.</p>
+            <button id="dev-reset" class="btn btn-ghost btn-small" type="button" hidden>reiniciar progresso (teste)</button>
+          </div>
+        </section>
+
         <button id="sound" class="sound" type="button" aria-label="Música" aria-pressed="true">
           <svg viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true">
             <path fill="currentColor" d="M0 3h2v3H0zM2 2h1v5H2zM3 1h1v7H3zM4 0h1v9H4z" />

@@ -1,12 +1,16 @@
 import { START } from './config.js';
 import { createMusic } from './audio/music.js';
+import { DEV } from './state.js';
+import { setupMapUI } from './mapUI.js';
 
 const $ = (id) => document.getElementById(id);
 const pad = (n) => String(n).padStart(2, '0');
 
-export function setupUI() {
+export function setupUI(game) {
   const teaser = $('teaser');
   const music = createMusic();
+  const map = setupMapUI(game);
+  const canPlay = () => DEV || Date.now() >= START.getTime();
   const sound = $('sound');
 
   const showSound = () => {
@@ -21,6 +25,12 @@ export function setupUI() {
 
   $('start').addEventListener('click', () => {
     music.start();
+    if (canPlay()) {
+      $('ui').hidden = true;
+      game.scene.stop('home');
+      map.open();
+      return;
+    }
     teaser.hidden = false;
     requestAnimationFrame(() => teaser.classList.add('open'));
   });

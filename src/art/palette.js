@@ -10,3 +10,20 @@ export const C = {
   shine: 0xffe6a8,
   star: 0xfff6d5,
 };
+
+// Paleta do mapa (dia, tons pastel).
+export const M = {
+  sea: 0x9ec3ee,
+  wave: 0xd2e4f8,
+  coast: 0x6c78c0,
+  sand: 0xfbe3b0,
+  land: 0xf6efd9,
+  landDot: 0xe9dcb8,
+  nodeLine: 0x3d2f5b,
+  done: 0xa8e3bd,
+  current: 0xffe6a8,
+  locked: 0xe2d9ee,
+  pathDone: 0xff7aa2,
+  pathTodo: 0xb3a3d3,
+  ring: 0xff7aa2,
+};
