@@ -13,7 +13,7 @@ export const PHASES = [
     title: 'Café da manhã',
     place: 'Puro Saudável · Pituba',
     address: 'Rua das Hortênsias, 522, Pituba, Salvador - BA',
-    text: 'Primeira fase: acordar sem pressa e começar o dia comendo bem. Tapioca, crepioca ou cuscuz, você escolhe.',
+    text: 'Primeira fase: preparar sua barra de HP com um café da manhã reforçado.',
     mission: 'Uma foto do primeiro café do fim de semana.',
   },
   {
@@ -21,7 +21,7 @@ export const PHASES = [
     title: 'Arte logo cedo',
     place: 'MAC_Bahia · Graça',
     address: 'Rua da Graça, 284, Graça, Salvador - BA',
-    text: 'Um museu de arte contemporânea num casarão da Graça. Cada um escolhe a sua obra favorita e conta pro outro por quê.',
+    text: 'Fase 2: explorar o museu e escolher sua obra favorita. Vale defender a escolha.',
     mission: 'Vocês dois na frente da obra favorita.',
   },
   {
@@ -29,7 +29,7 @@ export const PHASES = [
     title: 'Almoço suíço no Porto',
     place: 'Tudo Azul · Porto da Barra',
     address: 'Avenida Sete de Setembro, 3701, Barra, Salvador - BA',
-    text: 'Rösti, a batata suíça recheada, de frente pro mar do Porto da Barra. Sertaneja ou Pernambuco?',
+    text: 'Hora de recuperar a energia: rösti suíço de frente pro mar do Porto.',
     mission: 'Os dois röstis na mesa, antes da primeira garfada.',
   },
   {
@@ -37,7 +37,7 @@ export const PHASES = [
     title: 'Dois fortinhos de arte',
     place: 'Espaços Carybé e Pierre Verger · Porto da Barra',
     address: 'Forte de Santa Maria, Porto da Barra, Salvador - BA',
-    text: 'Os desenhos do Carybé num forte, as fotos do Verger no outro, e o mar no meio.',
+    text: 'Dois castelos, duas galerias: os desenhos do Carybé num forte, as fotos do Verger no outro.',
     mission: 'Imitem a pose de alguém de uma das fotos.',
   },
   {
@@ -45,7 +45,7 @@ export const PHASES = [
     title: 'Pôr do sol no Farol',
     place: 'Farol da Barra · Museu Náutico',
     address: 'Farol da Barra, Salvador - BA',
-    text: 'Subir a torre, se estiver aberta, e esperar o sol ir embora às 17h54.',
+    text: 'Chefão do dia: subir a torre do Farol e ver o sol se pôr às 17h54.',
     mission: 'O sol encostando na água, ou quase.',
   },
   {
@@ -53,7 +53,7 @@ export const PHASES = [
     title: 'Sorvete com vista',
     place: 'Almaléa · Rio Vermelho',
     address: 'Rua da Paciência, 233, Rio Vermelho, Salvador - BA',
-    text: 'Sorvete artesanal com varanda pro mar, do lado da Casa de Iemanjá. Pede no copinho.',
+    text: 'Power-up gelado: sorvete com vista pro mar. Pede no copinho.',
     mission: 'Um brinde de copinhos.',
   },
   {
@@ -61,7 +61,7 @@ export const PHASES = [
     title: 'Um poema só nosso',
     place: 'Festiva · Ativa Atelier Livre',
     address: 'Rua Tupinambás, 423, Rio Vermelho, Salvador - BA',
-    text: 'Feira de arte com mais de 20 artistas e um poeta que escreve um poema de amor na hora, só pra vocês.',
+    text: 'Item lendário: um poema de amor escrito na hora, só pra você.',
     mission: 'O poema na mão.',
   },
 
@@ -71,7 +71,7 @@ export const PHASES = [
     title: 'Último dia no MAM',
     place: 'MAM · Solar do Unhão',
     address: 'Solar do Unhão, Avenida Contorno, Salvador - BA',
-    text: 'Duas exposições se despedem hoje, num casarão na beira da baía.',
+    text: 'Dia 2, fase por tempo limitado: duas exposições do MAM se despedem hoje.',
     mission: 'Uma selfie no pátio com a baía atrás.',
   },
   {
@@ -79,7 +79,7 @@ export const PHASES = [
     title: 'Almoço nas grutas',
     place: 'Antique Bistrô · Carmo',
     address: 'Rua do Carmo, 6, Santo Antônio Além do Carmo, Salvador - BA',
-    text: 'Filé com risoto de limão num casarão de paredes de pedra e vista pra baía.',
+    text: 'Recarregar o HP numa caverna: filé com risoto de limão entre paredes de pedra.',
     mission: 'A vista da mesa.',
   },
   {
@@ -87,7 +87,7 @@ export const PHASES = [
     title: 'Pelô de Natal',
     place: 'Pelourinho',
     address: 'Terreiro de Jesus, Pelourinho, Salvador - BA',
-    text: 'Descer o Carmo devagar até o Pelourinho enfeitado de Natal.',
+    text: 'Fase de Natal: descer o Carmo até o Pelourinho todo enfeitado.',
     mission: 'Vocês dois no presépio.',
   },
   {
@@ -95,7 +95,7 @@ export const PHASES = [
     title: 'Rua Direita',
     place: 'Santo Antônio Além do Carmo',
     address: 'Rua Direita de Santo Antônio, Salvador - BA',
-    text: 'Lojinhas, galerias e a Cruz do Pascoal, sem pressa nenhuma.',
+    text: 'Modo exploração: lojinhas, galerias e a Cruz do Pascoal. Entra onde der vontade.',
     mission: 'Um detalhe bonito que só você reparou.',
   },
   {
@@ -103,7 +103,7 @@ export const PHASES = [
     title: 'O último pôr do sol',
     place: 'Largo de Santo Antônio',
     address: 'Largo de Santo Antônio Além do Carmo, Salvador - BA',
-    text: 'Fechar o fim de semana vendo o sol cair na baía às 17h55.',
+    text: 'Fase final: o último pôr do sol do fim de semana, às 17h55. Zerou o jogo.',
     mission: 'A última foto: nós dois e o céu.',
   },
 ];
