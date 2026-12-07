@@ -70,7 +70,19 @@
               <b>Adicionar à Tela de Início</b>.
             </p>
 
-            <button id="back" class="btn btn-small" type="button">voltar</button>
+            <button id="open-poem" class="btn btn-small btn-hint" type="button">ler a dica</button>
+            <button id="back" class="btn-link" type="button">voltar</button>
+          </div>
+        </section>
+
+        <!-- A dica: poesia que aparece letra por letra -->
+        <section id="poem" class="sheet poem" hidden role="dialog" aria-modal="true" aria-labelledby="poem-title">
+          <div class="sheet-card letter">
+            <button class="x" id="poem-close" type="button" aria-label="Fechar">×</button>
+            <p class="sheet-kicker">uma dica do que vem aí</p>
+            <h2 id="poem-title">pra você</h2>
+            <p id="poem-text" class="poem-text" aria-live="off"></p>
+            <p id="poem-skip" class="small">toque no texto pra ler tudo de uma vez</p>
           </div>
         </section>
 

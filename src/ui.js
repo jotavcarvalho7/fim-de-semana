@@ -2,6 +2,7 @@ import { START } from './config.js';
 import { createMusic } from './audio/music.js';
 import { DEV } from './state.js';
 import { setupMapUI } from './mapUI.js';
+import { POEM } from './data/poem.js';
 
 const $ = (id) => document.getElementById(id);
 const pad = (n) => String(n).padStart(2, '0');
@@ -38,6 +39,44 @@ export function setupUI(game) {
   $('back').addEventListener('click', () => {
     teaser.classList.remove('open');
     setTimeout(() => (teaser.hidden = true), 250);
+  });
+
+  // ── a dica: poesia escrita letra por letra, como caixa de diálogo de jogo ──
+  const poem = $('poem');
+  const poemText = $('poem-text');
+  let typing = null;
+  const showAll = () => {
+    clearInterval(typing);
+    typing = null;
+    poemText.textContent = POEM;
+    $('poem-skip').hidden = true;
+  };
+  $('open-poem').addEventListener('click', () => {
+    poem.hidden = false;
+    $('poem-close').focus();
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return showAll();
+    $('poem-skip').hidden = false;
+    let i = 0;
+    clearInterval(typing);
+    typing = setInterval(() => {
+      i += 1;
+      poemText.textContent = POEM.slice(0, i);
+      const caret = document.createElement('span');
+      caret.className = 'caret';
+      poemText.append(caret);
+      if (i >= POEM.length) showAll();
+    }, 32);
+  });
+  poemText.addEventListener('click', () => typing && showAll());
+  $('poem-close').addEventListener('click', () => {
+    showAll();
+    poem.hidden = true;
+  });
+  poem.addEventListener('click', (e) => {
+    if (e.target === poem) {
+      showAll();
+      poem.hidden = true;
+    }
   });
 
   const tick = () => {

@@ -579,6 +579,49 @@ label.btn {
   line-height: 1.2;
 }
 
+/* ── A dica (poesia) ── */
+.btn-hint {
+  background: #ffd6e0;
+}
+
+.poem {
+  z-index: 3;
+  align-items: center;
+  padding: 5cqw;
+}
+
+.letter {
+  max-height: 100%;
+  background: #fffaf0;
+  border: 0.9cqw solid var(--night-deep);
+  box-shadow: 0 1.6cqw 0 var(--night-deep);
+  background-image: repeating-linear-gradient(transparent 0 6.6cqw, #f3e6cf 6.6cqw calc(6.6cqw + 1px));
+}
+
+.poem-text {
+  min-height: 40cqw;
+  white-space: pre-line;
+  font-size: 4.6cqw !important;
+  line-height: 1.45 !important;
+  cursor: pointer;
+}
+
+.poem-text .caret {
+  display: inline-block;
+  width: 0.6em;
+  height: 1em;
+  margin-left: 0.1em;
+  vertical-align: -0.15em;
+  background: #ff5d8f;
+  animation: caret 0.8s steps(2) infinite;
+}
+
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
+}
+
 /* ── Como jogar ── */
 .howto {
   align-items: center;

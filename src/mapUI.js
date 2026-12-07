@@ -157,6 +157,8 @@ export function setupMapUI(game, music) {
     const next = S.currentPhase();
     if (S.doneCount() === PHASES.length) {
       setTimeout(openFinale, 900);
+    } else if (p.after) {
+      toast(p.after, 5000);
     } else if (next && next.day === p.day) {
       toast(`Próxima fase: ${next.title}`);
     } else {
