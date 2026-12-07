@@ -8,7 +8,7 @@ export const GAME_HEIGHT_MAX = 400;
 
 // Álbum online (Supabase Storage). Enquanto URL e chave estiverem vazias, as fotos ficam só no celular.
 // A chave "anon"/"publishable" é pública por natureza: pode ficar no código. Passo a passo no README.
-export const SUPABASE_URL = '';
-export const SUPABASE_ANON_KEY = '';
+export const SUPABASE_URL = 'https://uwpdocswlxewdhsrvnlm.supabase.co';
+export const SUPABASE_ANON_KEY = 'sb_publishable_dvj5d11uZR3mtF6qVFS_PA_ku__9V32';
 export const BUCKET = 'album';
 export const ALBUM_ID = 'kdwEhhtpCma0'; // pasta das fotos dentro do bucket

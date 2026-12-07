@@ -1,8 +1,11 @@
 // Envio das fotos pro Supabase Storage e leitura do álbum online, só com fetch (sem SDK).
-import { SUPABASE_URL, SUPABASE_ANON_KEY, BUCKET, ALBUM_ID } from '../config.js';
+import { SUPABASE_URL, SUPABASE_ANON_KEY, BUCKET, ALBUM_ID as REAL_ALBUM } from '../config.js';
 import { getPhoto } from './photos.js';
+import { DEV } from '../state.js';
 
 const PENDING_KEY = 'fds-upload-pending';
+// Com ?dev=1 as fotos vão pra uma pasta de teste e não aparecem no álbum de verdade.
+const ALBUM_ID = DEV ? `_dev-${REAL_ALBUM}` : REAL_ALBUM;
 
 export const cloudOn = () => Boolean(SUPABASE_URL && SUPABASE_ANON_KEY);
 
@@ -13,7 +16,7 @@ const authHeaders = (extra = {}) => ({
 });
 
 // Endereço da página do álbum, ao lado do jogo (funciona em qualquer subcaminho do GitHub Pages).
-export const albumPageUrl = () => new URL('album.html', document.baseURI).href;
+export const albumPageUrl = () => new URL(DEV ? 'album.html?dev=1' : 'album.html', document.baseURI).href;
 
 async function uploadPhoto(phaseId, blob) {
   const path = `${ALBUM_ID}/${phaseId}-${Date.now()}.jpg`;
@@ -63,9 +66,11 @@ export function syncUploads() {
         break; // sem sinal ou erro do servidor: tenta de novo depois
       }
     }
-    syncing = null;
     return pendingCount();
-  })();
+  })().finally(() => {
+    // limpa só depois de atribuir: com a fila vazia a função termina na hora e travaria o próximo envio
+    syncing = null;
+  });
   return syncing;
 }
 
