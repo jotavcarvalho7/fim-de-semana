@@ -19,6 +19,8 @@ export const M = {
   sand: 0xfbe3b0,
   land: 0xf6efd9,
   landDot: 0xe9dcb8,
+  road: 0xe3d3b2,
+  roadBig: 0xd2ba8e,
   nodeLine: 0x3d2f5b,
   done: 0xa8e3bd,
   current: 0xffe6a8,

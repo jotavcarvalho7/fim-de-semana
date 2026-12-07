@@ -347,6 +347,54 @@ h1 {
   cursor: pointer;
 }
 
+/* nomes de bairro (elementos DOM do Phaser, em pixels do jogo; o Phaser escala junto com o canvas) */
+.map-label {
+  pointer-events: none;
+  white-space: nowrap;
+  font-family: 'Pixelify Sans', ui-monospace, monospace;
+  font-size: 6px;
+  font-weight: 600;
+  color: #7a6a8f;
+  text-shadow: 0.5px 0.5px 0 #fff6e8;
+  letter-spacing: 0.02em;
+}
+
+.map-label.sea {
+  font-size: 6px;
+  font-weight: 400;
+  font-style: italic;
+  color: #f4f8ff;
+  text-shadow: none;
+  opacity: 0.9;
+}
+
+.compass,
+.osm-credit {
+  position: absolute;
+  margin: 0;
+  pointer-events: none;
+  color: var(--night);
+  background: rgb(255 246 213 / 0.85);
+  border: 0.5cqw solid var(--night-deep);
+}
+
+.compass {
+  right: 3cqw;
+  top: calc(env(safe-area-inset-top) + 3cqw + max(44px, 11cqw) + 2cqw);
+  padding: 0.6cqw 1.6cqw;
+  font-size: 3.6cqw;
+  font-weight: 700;
+}
+
+.osm-credit {
+  right: 1.5cqw;
+  bottom: calc(env(safe-area-inset-bottom) + 1.5cqw);
+  padding: 0.2cqw 1cqw;
+  font-size: 2.6cqw;
+  border-width: 0;
+  opacity: 0.8;
+}
+
 .toast {
   position: absolute;
   left: 50%;

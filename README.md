@@ -38,6 +38,16 @@ As fotos ficam salvas no celular e, se o Supabase estiver configurado, também s
 
 Sem isso, o jogo funciona igual e o álbum fica só no celular.
 
+## Mapa (geografia real)
+
+O mapa é Salvador de verdade: costa e avenidas do OpenStreetMap, e o trajeto por rua entre as fases (OSRM). Tudo fica pronto em `src/data/geo.js`. Para regerar (por exemplo, depois de trocar uma fase de lugar):
+
+1. Baixe do Overpass, numa pasta qualquer, `coast.json` (`way["natural"="coastline"]`) e `roads.json` (`way["highway"~"^(trunk|primary|secondary)$"]`), no recorte `(-13.030,-38.560,-12.945,-38.440)`, com `out geom;`.
+2. Copie `scripts/coords.json` para essa pasta e ajuste a coordenada da fase que mudou.
+3. `node scripts/build-geo.mjs <pasta>`
+
+Dados © colaboradores do OpenStreetMap (ODbL).
+
 ## Onde mexer
 
 - `src/config.js`: data e hora de início da aventura, resolução do jogo.

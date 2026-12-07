@@ -1,4 +1,4 @@
-// As fases do mapa, na ordem do roteiro. x/y são a posição no mapa (fração da tela).
+// As fases do mapa, na ordem do roteiro. A posição no mapa vem de src/data/geo.js (coordenadas reais).
 // Textos e missões são editáveis à vontade: a lógica do jogo não depende deles.
 
 export const DAYS = {
@@ -9,7 +9,7 @@ export const DAYS = {
 export const PHASES = [
   // ── sábado ──
   {
-    id: 'cafe', day: 'sab', time: '8h30', icon: 'cup', x: 0.84, y: 0.25,
+    id: 'cafe', day: 'sab', time: '8h30', icon: 'cup',
     title: 'Café da manhã',
     place: 'Puro Saudável · Pituba',
     address: 'Rua das Hortênsias, 522, Pituba, Salvador - BA',
@@ -17,7 +17,7 @@ export const PHASES = [
     mission: 'Uma foto do primeiro café do fim de semana.',
   },
   {
-    id: 'mac', day: 'sab', time: '10h', icon: 'frame', x: 0.66, y: 0.34,
+    id: 'mac', day: 'sab', time: '10h', icon: 'frame',
     title: 'Arte logo cedo',
     place: 'MAC_Bahia · Graça',
     address: 'Rua da Graça, 284, Graça, Salvador - BA',
@@ -25,15 +25,15 @@ export const PHASES = [
     mission: 'Vocês dois na frente da obra favorita.',
   },
   {
-    id: 'almoco-sab', day: 'sab', time: '12h', icon: 'plate', x: 0.52, y: 0.45,
-    title: 'Almoço suíço no Porto',
-    place: 'Tudo Azul · Porto da Barra',
-    address: 'Avenida Sete de Setembro, 3701, Barra, Salvador - BA',
+    id: 'almoco-sab', day: 'sab', time: '12h', icon: 'plate',
+    title: 'Almocinho',
+    place: 'Aruba · Barra',
+    address: 'Avenida Oceânica, 117, Barra, Salvador - BA',
     text: 'Está na hora de recuperar suas energias!',
-    mission: 'Os dois röstis na mesa, antes da primeira garfada.',
+    mission: 'Os dois pratos na mesa, antes da primeira garfada.',
   },
   {
-    id: 'fortes', day: 'sab', time: '14h', icon: 'fort', x: 0.4, y: 0.54,
+    id: 'fortes', day: 'sab', time: '14h', icon: 'fort',
     title: 'Dois fortinhos de arte',
     place: 'Espaços Carybé e Pierre Verger · Porto da Barra',
     address: 'Forte de Santa Maria, Porto da Barra, Salvador - BA',
@@ -41,7 +41,7 @@ export const PHASES = [
     mission: 'Imitem a pose de alguém de uma das fotos.',
   },
   {
-    id: 'farol', day: 'sab', time: '15h45', icon: 'lighthouse', x: 0.26, y: 0.64,
+    id: 'farol', day: 'sab', time: '15h45', icon: 'lighthouse',
     title: 'Pôr do sol no Farol',
     place: 'Farol da Barra · Museu Náutico',
     address: 'Farol da Barra, Salvador - BA',
@@ -49,7 +49,7 @@ export const PHASES = [
     mission: 'O sol encostando na água, ou quase.',
   },
   {
-    id: 'almalea', day: 'sab', time: '18h30', icon: 'icecream', x: 0.62, y: 0.76,
+    id: 'almalea', day: 'sab', time: '18h30', icon: 'icecream',
     title: 'Sorvete com vista',
     place: 'Almaléa · Rio Vermelho',
     address: 'Rua da Paciência, 233, Rio Vermelho, Salvador - BA',
@@ -57,7 +57,7 @@ export const PHASES = [
     mission: 'Um brinde de copinhos.',
   },
   {
-    id: 'luzes', day: 'sab', time: '19h30', icon: 'star', x: 0.86, y: 0.6,
+    id: 'luzes', day: 'sab', time: '19h30', icon: 'star',
     title: 'Festival de luzes',
     place: 'SSA Mapping · Comércio',
     address: 'Praça Maria Felipa, Comércio, Salvador - BA',
@@ -67,7 +67,7 @@ export const PHASES = [
 
   // ── domingo ──
   {
-    id: 'mam', day: 'dom', time: '10h', icon: 'frame', x: 0.28, y: 0.86,
+    id: 'mam', day: 'dom', time: '10h', icon: 'frame',
     title: 'Último dia no MAM',
     place: 'MAM · Solar do Unhão',
     address: 'Solar do Unhão, Avenida Contorno, Salvador - BA',
@@ -75,15 +75,15 @@ export const PHASES = [
     mission: 'Uma selfie no pátio com a baía atrás.',
   },
   {
-    id: 'almoco-dom', day: 'dom', time: '13h30', icon: 'plate', x: 0.58, y: 0.46,
-    title: 'Almoço nas grutas',
-    place: 'Antique Bistrô · Carmo',
-    address: 'Rua do Carmo, 6, Santo Antônio Além do Carmo, Salvador - BA',
-    text: 'Recarregar o HP numa caverna: filé com risoto de limão entre paredes de pedra.',
+    id: 'almoco-dom', day: 'dom', time: '13h', icon: 'plate',
+    title: 'PF com vista',
+    place: 'Restaurante Pôr do Sol · Solar do Unhão',
+    address: 'Rua Desembargador Castelo Branco de Baixo, 3A, Salvador - BA',
+    text: 'Recarregar o HP com vista pra baía!',
     mission: 'A vista da mesa.',
   },
   {
-    id: 'pelo', day: 'dom', time: '15h', icon: 'church', x: 0.66, y: 0.64,
+    id: 'pelo', day: 'dom', time: '15h', icon: 'church',
     title: 'Pelô de Natal',
     place: 'Pelourinho',
     address: 'Terreiro de Jesus, Pelourinho, Salvador - BA',
@@ -91,7 +91,7 @@ export const PHASES = [
     mission: 'Vocês dois no presépio.',
   },
   {
-    id: 'direita', day: 'dom', time: '16h30', icon: 'lamp', x: 0.74, y: 0.34,
+    id: 'direita', day: 'dom', time: '16h30', icon: 'lamp',
     title: 'Rua Direita',
     place: 'Santo Antônio Além do Carmo',
     address: 'Rua Direita de Santo Antônio, Salvador - BA',
@@ -99,7 +99,7 @@ export const PHASES = [
     mission: 'Um detalhe bonito que só você reparou.',
   },
   {
-    id: 'largo', day: 'dom', time: '17h15', icon: 'sun', x: 0.5, y: 0.27,
+    id: 'largo', day: 'dom', time: '17h15', icon: 'sun',
     title: 'O último pôr do sol',
     place: 'Largo de Santo Antônio',
     address: 'Largo de Santo Antônio Além do Carmo, Salvador - BA',

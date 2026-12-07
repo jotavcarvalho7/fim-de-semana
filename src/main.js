@@ -21,6 +21,7 @@ const game = new Phaser.Game({
   roundPixels: true,
   backgroundColor: '#3d2f5b',
   banner: false,
+  dom: { createContainer: true }, // nomes dos bairros no mapa, em HTML nítido
   scale: {
     mode: Phaser.Scale.FIT,
     autoCenter: Phaser.Scale.CENTER_BOTH,

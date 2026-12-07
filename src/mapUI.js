@@ -221,6 +221,7 @@ export function setupMapUI(game, music) {
     }
   });
   $('open-howto').addEventListener('click', openHowto);
+  $('recenter').addEventListener('click', () => S.emit('recenter'));
 
   // ── jogo completo ──
   const finale = $('finale');
