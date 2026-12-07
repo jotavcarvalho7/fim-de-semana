@@ -9,19 +9,19 @@ export const DAYS = {
 export const PHASES = [
   // ── sábado ──
   {
-    id: 'cafe', day: 'sab', time: '8h30', icon: 'cup', x: 0.66, y: 0.27,
+    id: 'cafe', day: 'sab', time: '8h30', icon: 'cup', x: 0.84, y: 0.25,
     title: 'Café da manhã',
-    place: 'Puro Saudável · Graça',
-    address: 'Rua da Graça, 22, Graça, Salvador - BA',
-    text: 'Primeira fase: acordar sem pressa e começar o dia comendo bem, num casarão antigo da Graça.',
+    place: 'Puro Saudável · Pituba',
+    address: 'Rua das Hortênsias, 522, Pituba, Salvador - BA',
+    text: 'Primeira fase: acordar sem pressa e começar o dia comendo bem. Tapioca, crepioca ou cuscuz, você escolhe.',
     mission: 'Uma foto do primeiro café do fim de semana.',
   },
   {
-    id: 'mac', day: 'sab', time: '10h', icon: 'frame', x: 0.8, y: 0.36,
+    id: 'mac', day: 'sab', time: '10h', icon: 'frame', x: 0.66, y: 0.34,
     title: 'Arte logo cedo',
     place: 'MAC_Bahia · Graça',
     address: 'Rua da Graça, 284, Graça, Salvador - BA',
-    text: 'O museu de arte contemporânea fica na mesma rua do café. Cada um escolhe a sua obra favorita e conta pro outro por quê.',
+    text: 'Um museu de arte contemporânea num casarão da Graça. Cada um escolhe a sua obra favorita e conta pro outro por quê.',
     mission: 'Vocês dois na frente da obra favorita.',
   },
   {
