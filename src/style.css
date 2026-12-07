@@ -531,6 +531,163 @@ label.btn {
   line-height: 1.2;
 }
 
+/* ── Como jogar ── */
+.howto {
+  align-items: center;
+  padding: 5cqw;
+}
+
+.howto .sheet-card {
+  max-height: 100%;
+  border: 0.9cqw solid var(--night-deep);
+  box-shadow: 0 1.6cqw 0 var(--night-deep);
+  padding-bottom: 6cqw;
+}
+
+.rules {
+  display: flex;
+  flex-direction: column;
+  gap: 3cqw;
+  padding: 0;
+  list-style: none;
+}
+
+.rules li {
+  display: flex;
+  align-items: flex-start;
+  gap: 3cqw;
+}
+
+.rules .num {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 9cqw;
+  height: 9cqw;
+  font-size: 5cqw;
+  font-weight: 700;
+  background: var(--sun);
+  border: 0.6cqw solid var(--night-deep);
+}
+
+.rules p {
+  padding-top: 1cqw;
+}
+
+/* ── Jogo completo ── */
+.finale {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  padding: 6cqw;
+  overflow: hidden;
+  background: linear-gradient(var(--sky-top), #a86fb3 45%, #f6a0a8 80%, #ffbf9e);
+}
+
+.confetti {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.confetti i {
+  position: absolute;
+  top: -8cqw;
+  width: 5cqw;
+  height: 5cqw;
+  background: no-repeat center / contain
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 7' shape-rendering='crispEdges'%3E%3Cpath fill='%23ff5d8f' d='M1 0h2v1h1V0h2v1h1v3H6v1H5v1H4v1H3V6H2V5H1V4H0V1h1z'/%3E%3C/svg%3E");
+  animation: fall linear infinite;
+}
+
+.confetti i.y {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 7' shape-rendering='crispEdges'%3E%3Cpath fill='%23ffe6a8' d='M3 0h1v2h3v1H6v1H5v1h1v2H5V6H2v1H1V5h1V4H1V3H0V2h3z'/%3E%3C/svg%3E");
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(240cqw) rotate(25deg); /* a moldura tem ~2,2x a largura de altura */
+  }
+}
+
+.finale-card {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 3cqw;
+  padding: 7cqw 6cqw;
+  text-align: center;
+  color: var(--night);
+  background: var(--card);
+  border: 0.9cqw solid var(--night-deep);
+  box-shadow: 0 1.6cqw 0 var(--night-deep);
+  animation: pop 0.5s steps(5) both;
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+}
+
+.finale-kicker {
+  font-size: 4cqw;
+  letter-spacing: 0.06em;
+  color: #c2457a;
+}
+
+#finale-title {
+  font-size: 13cqw;
+  font-weight: 700;
+  line-height: 0.95;
+  animation: blink 0.9s steps(2) 3;
+}
+
+@keyframes blink {
+  50% {
+    color: #ff5d8f;
+  }
+}
+
+#finale-msg {
+  font-size: 4.4cqw;
+  line-height: 1.35;
+}
+
+.finale .btn {
+  animation: none;
+  font-size: 5cqw;
+  text-align: center;
+  text-decoration: none;
+}
+
+.btn-link {
+  min-height: 44px;
+  font: inherit;
+  font-size: 4cqw;
+  color: var(--night);
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .confetti,
+  .finale-card,
+  #finale-title {
+    animation: none;
+  }
+  .confetti i {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .btn,
   .px-heart {

@@ -170,6 +170,19 @@ export function createMusic() {
     start() {
       if (!muted) play();
     },
+    // Fanfarra curta de "jogo completo", tocada por cima da trilha.
+    fanfare() {
+      if (muted || !ctx) return;
+      ctx.resume();
+      const notes = ['C5', 'E5', 'G5', 'C6', 'G5', 'C6', 'E6'];
+      const t0 = ctx.currentTime + 0.05;
+      const step = EIGHTH * 0.5;
+      notes.forEach((n, i) => {
+        const last = i === notes.length - 1;
+        voice('square', freq(n), t0 + i * step, last ? 0.6 : 0.05, 0.05, last ? 0.6 : 0.12);
+        voice('triangle', freq(n), t0 + i * step, last ? 0.6 : 0.05, 0.18, last ? 0.8 : 0.15, last);
+      });
+    },
     toggle() {
       muted = !muted;
       saveMuted(muted);

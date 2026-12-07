@@ -21,7 +21,7 @@ export const PHASES = [
     title: 'Arte logo cedo',
     place: 'MAC_Bahia · Graça',
     address: 'Rua da Graça, 284, Graça, Salvador - BA',
-    text: 'Fase 2: explorar o museu e escolher sua obra favorita. Vale defender a escolha.',
+    text: 'Fase 2 - Vamos explorar obras de arte!',
     mission: 'Vocês dois na frente da obra favorita.',
   },
   {
@@ -29,7 +29,7 @@ export const PHASES = [
     title: 'Almoço suíço no Porto',
     place: 'Tudo Azul · Porto da Barra',
     address: 'Avenida Sete de Setembro, 3701, Barra, Salvador - BA',
-    text: 'Hora de recuperar a energia: rösti suíço de frente pro mar do Porto.',
+    text: 'Está na hora de recuperar suas energias!',
     mission: 'Os dois röstis na mesa, antes da primeira garfada.',
   },
   {
@@ -37,7 +37,7 @@ export const PHASES = [
     title: 'Dois fortinhos de arte',
     place: 'Espaços Carybé e Pierre Verger · Porto da Barra',
     address: 'Forte de Santa Maria, Porto da Barra, Salvador - BA',
-    text: 'Dois castelos, duas galerias: os desenhos do Carybé num forte, as fotos do Verger no outro.',
+    text: 'Está pronta para enfrentar um castelo?',
     mission: 'Imitem a pose de alguém de uma das fotos.',
   },
   {
@@ -45,7 +45,7 @@ export const PHASES = [
     title: 'Pôr do sol no Farol',
     place: 'Farol da Barra · Museu Náutico',
     address: 'Farol da Barra, Salvador - BA',
-    text: 'Chefão do dia: subir a torre do Farol e ver o sol se pôr às 17h54.',
+    text: 'Está na hora de enfrentar o chefão!',
     mission: 'O sol encostando na água, ou quase.',
   },
   {
@@ -53,16 +53,16 @@ export const PHASES = [
     title: 'Sorvete com vista',
     place: 'Almaléa · Rio Vermelho',
     address: 'Rua da Paciência, 233, Rio Vermelho, Salvador - BA',
-    text: 'Power-up gelado: sorvete com vista pro mar. Pede no copinho.',
+    text: 'Power-up gelado!',
     mission: 'Um brinde de copinhos.',
   },
   {
-    id: 'festiva', day: 'sab', time: '19h30', icon: 'heart', x: 0.8, y: 0.86,
-    title: 'Um poema só nosso',
-    place: 'Festiva · Ativa Atelier Livre',
-    address: 'Rua Tupinambás, 423, Rio Vermelho, Salvador - BA',
-    text: 'Item lendário: um poema de amor escrito na hora, só pra você.',
-    mission: 'O poema na mão.',
+    id: 'luzes', day: 'sab', time: '19h30', icon: 'star', x: 0.86, y: 0.6,
+    title: 'Festival de luzes',
+    place: 'SSA Mapping · Comércio',
+    address: 'Praça Maria Felipa, Comércio, Salvador - BA',
+    text: 'Todas as luzes do mundo e nenhuma é como você.',
+    mission: 'Vocês dois com as projeções do Elevador Lacerda atrás.',
   },
 
   // ── domingo ──
@@ -71,7 +71,7 @@ export const PHASES = [
     title: 'Último dia no MAM',
     place: 'MAM · Solar do Unhão',
     address: 'Solar do Unhão, Avenida Contorno, Salvador - BA',
-    text: 'Dia 2, fase por tempo limitado: duas exposições do MAM se despedem hoje.',
+    text: 'Mais galerias para a obra de arte.',
     mission: 'Uma selfie no pátio com a baía atrás.',
   },
   {
@@ -95,7 +95,7 @@ export const PHASES = [
     title: 'Rua Direita',
     place: 'Santo Antônio Além do Carmo',
     address: 'Rua Direita de Santo Antônio, Salvador - BA',
-    text: 'Modo exploração: lojinhas, galerias e a Cruz do Pascoal. Entra onde der vontade.',
+    text: 'Modo Exploração!',
     mission: 'Um detalhe bonito que só você reparou.',
   },
   {
@@ -103,7 +103,7 @@ export const PHASES = [
     title: 'O último pôr do sol',
     place: 'Largo de Santo Antônio',
     address: 'Largo de Santo Antônio Além do Carmo, Salvador - BA',
-    text: 'Fase final: o último pôr do sol do fim de semana, às 17h55. Zerou o jogo.',
+    text: 'Fase final: o último pôr do sol do fim de semana!',
     mission: 'A última foto: nós dois e o céu.',
   },
 ];

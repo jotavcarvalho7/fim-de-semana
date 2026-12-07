@@ -6,5 +6,9 @@ export default defineConfig({
   build: {
     outDir: 'dist',
     chunkSizeWarningLimit: 2000, // o Phaser sozinho passa do limite padrão
+    rollupOptions: {
+      // duas páginas: o jogo e o álbum online
+      input: { main: 'index.html', album: 'album.html' },
+    },
   },
 });

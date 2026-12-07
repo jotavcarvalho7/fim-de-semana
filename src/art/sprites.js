@@ -94,5 +94,6 @@ export const ICONS = {
   church: ['...w...', '..www..', '...w...', '..www..', '.wwwww.', '.w.w.w.', '.wwwww.'],
   lamp: ['..www..', '..www..', '...w...', '...w...', '...w...', '...w...', '..www..'],
   sun: ['...w...', 'w..w..w', '.w...w.', '..www..', '.wwwww.', 'wwwwwww', '.......'],
+  star: ['...w...', '...w...', 'wwwwwww', '.wwwww.', '..www..', '.ww.ww.', 'w.....w'],
   lock: ['..www..', '.w...w.', '.w...w.', 'wwwwwww', 'www.www', 'www.www', 'wwwwwww'],
 };

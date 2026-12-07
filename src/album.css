@@ -1,0 +1,116 @@
+:root {
+  --night: #3d2f5b;
+  --night-deep: #2a2040;
+  --cream: #fff6d5;
+  --sun: #ffe6a8;
+  --card: #fff1f4;
+  --sky-top: #5b4b8a;
+  --pink: #f6a0a8;
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  min-height: 100vh;
+  color: var(--night);
+  background: linear-gradient(var(--sky-top), #a86fb3 28%, var(--pink) 55%, #ffbf9e 80%) fixed;
+  font-family: 'Pixelify Sans', ui-monospace, monospace;
+  font-variant-ligatures: none;
+  font-feature-settings: 'liga' 0, 'clig' 0, 'calt' 0;
+  -webkit-font-smoothing: none;
+}
+
+.page {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: calc(env(safe-area-inset-top) + 32px) 16px calc(env(safe-area-inset-bottom) + 40px);
+}
+
+.head {
+  text-align: center;
+  color: var(--cream);
+  text-shadow: 0 3px 0 var(--night-deep);
+}
+
+.heart {
+  width: 44px;
+  height: 44px;
+}
+
+h1 {
+  margin-top: 8px;
+  font-size: clamp(30px, 9vw, 48px);
+  line-height: 1;
+}
+
+#sub {
+  margin-top: 8px;
+  font-size: 17px;
+}
+
+.status {
+  margin: 20px auto 24px;
+  width: fit-content;
+  max-width: 100%;
+  padding: 8px 14px;
+  font-size: 16px;
+  text-align: center;
+  background: var(--sun);
+  border: 3px solid var(--night-deep);
+  box-shadow: 0 4px 0 var(--night-deep);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 18px;
+}
+
+.polaroid {
+  display: block;
+  padding: 8px 8px 12px;
+  color: var(--night);
+  text-decoration: none;
+  background: #fff;
+  border: 2px solid var(--night-deep);
+  box-shadow: 0 4px 0 var(--night-deep);
+}
+
+.polaroid:nth-child(odd) {
+  transform: rotate(-1.5deg);
+}
+
+.polaroid:nth-child(even) {
+  transform: rotate(1.5deg);
+}
+
+.polaroid img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  background: var(--card);
+}
+
+.polaroid span {
+  display: block;
+  margin-top: 8px;
+  font-size: 15px;
+  line-height: 1.2;
+}
+
+.polaroid b {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  opacity: 0.6;
+}
+
+.polaroid:focus-visible {
+  outline: 3px dashed var(--cream);
+  outline-offset: 4px;
+}

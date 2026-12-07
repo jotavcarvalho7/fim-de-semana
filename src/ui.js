@@ -9,7 +9,7 @@ const pad = (n) => String(n).padStart(2, '0');
 export function setupUI(game) {
   const teaser = $('teaser');
   const music = createMusic();
-  const map = setupMapUI(game);
+  const map = setupMapUI(game, music);
   const canPlay = () => DEV || Date.now() >= START.getTime();
   const sound = $('sound');
 

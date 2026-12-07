@@ -2,6 +2,9 @@
 import { PHASES, DAYS } from './data/phases.js';
 import * as S from './state.js';
 import { savePhoto, getPhoto, clearPhotos, shrink, shareOrDownload } from './storage/photos.js';
+import { cloudOn, albumPageUrl, queueUpload, syncUploads, startAutoSync, pendingCount } from './storage/cloud.js';
+
+const HOWTO_KEY = 'fds-howto-v1';
 
 const $ = (id) => document.getElementById(id);
 const HEART_SVG =
@@ -14,7 +17,7 @@ const fmtWhen = (iso) => {
   return `concluída ${day} às ${time}`;
 };
 
-export function setupMapUI(game) {
+export function setupMapUI(game, music) {
   let day = 'sab';
   let openId = null;
   let pending = null; // foto escolhida, ainda não salva
@@ -130,6 +133,8 @@ export function setupMapUI(game) {
     $('ph-done').disabled = true;
     try {
       await savePhoto(id, pending);
+      queueUpload(id);
+      syncUploads();
     } catch {
       // se o armazenamento falhar, a fase conclui mesmo assim (o importante é seguir o passeio)
       toast('Não deu pra guardar a foto aqui, mas a fase foi concluída.');
@@ -151,7 +156,7 @@ export function setupMapUI(game) {
     const p = S.phaseById(id);
     const next = S.currentPhase();
     if (S.doneCount() === PHASES.length) {
-      setTimeout(() => openAlbum(true), 900);
+      setTimeout(openFinale, 900);
     } else if (next && next.day === p.day) {
       toast(`Próxima fase: ${next.title}`);
     } else {
@@ -188,9 +193,98 @@ export function setupMapUI(game) {
       card.append(label);
       grid.append(card);
     }
+    $('album-online').hidden = !cloudOn() || done.length === 0;
+    $('album-online').href = albumPageUrl();
     album.hidden = false;
     $('album-close').focus();
   };
+
+  // ── como jogar ──
+  const howto = $('howto');
+  const seenHowto = () => {
+    try {
+      return localStorage.getItem(HOWTO_KEY) === '1';
+    } catch {
+      return false;
+    }
+  };
+  const openHowto = () => {
+    howto.hidden = false;
+    $('howto-go').focus();
+  };
+  $('howto-go').addEventListener('click', () => {
+    howto.hidden = true;
+    try {
+      localStorage.setItem(HOWTO_KEY, '1');
+    } catch {
+      // sem armazenamento: mostra de novo na próxima vez, sem problema
+    }
+  });
+  $('open-howto').addEventListener('click', openHowto);
+
+  // ── jogo completo ──
+  const finale = $('finale');
+  const spawnConfetti = () => {
+    const box = $('confetti');
+    box.innerHTML = '';
+    for (let i = 0; i < 26; i++) {
+      const piece = document.createElement('i');
+      if (i % 3 === 0) piece.className = 'y';
+      piece.style.left = `${Math.random() * 96}%`;
+      piece.style.animationDuration = `${3 + Math.random() * 3}s`;
+      piece.style.animationDelay = `${-Math.random() * 5}s`;
+      box.append(piece);
+    }
+  };
+  const openFinale = async () => {
+    const total = PHASES.length;
+    $('finale-kicker').textContent = `${S.doneCount()} fases · ${S.doneCount()} memórias`;
+    $('finale-msg').textContent = 'Você zerou o nosso fim de semana. Obrigado por viver cada fase comigo.';
+    const link = $('finale-album');
+    if (cloudOn()) {
+      link.href = albumPageUrl();
+      link.textContent = 'abrir nosso álbum';
+      $('finale-share').hidden = false;
+    } else {
+      link.removeAttribute('href');
+      link.textContent = 'ver nosso álbum';
+      $('finale-share').hidden = true;
+    }
+    spawnConfetti();
+    finale.hidden = false;
+    if (music) music.fanfare();
+    $('finale-close').focus();
+    if (cloudOn()) {
+      const left = await syncUploads();
+      if (left > 0) {
+        $('finale-msg').textContent += ` (${left} de ${total} fotos ainda estão subindo; o álbum completa assim que tiver internet.)`;
+      }
+    }
+  };
+  $('finale-album').addEventListener('click', (e) => {
+    if (cloudOn()) return; // segue o link
+    e.preventDefault();
+    finale.hidden = true;
+    openAlbum(true);
+  });
+  $('finale-share').addEventListener('click', async () => {
+    const url = albumPageUrl();
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: 'Nosso fim de semana', url });
+        return;
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      toast('Link do álbum copiado!');
+    } catch {
+      toast(url, 6000);
+    }
+  });
+  $('finale-close').addEventListener('click', () => (finale.hidden = true));
   const closeAlbum = () => {
     album.hidden = true;
     freeUrls();
@@ -214,6 +308,8 @@ export function setupMapUI(game) {
     // Atalho de teste no console: __fds.photo() simula a escolha de uma foto no cartão aberto.
     window.__fds = {
       game,
+      finale: () => openFinale(),
+      pending: () => pendingCount(),
       async photo(color = '#ff7aa2') {
         const c = document.createElement('canvas');
         c.width = 800;
@@ -232,6 +328,11 @@ export function setupMapUI(game) {
     $('dev-reset').hidden = false;
     $('dev-reset').addEventListener('click', async () => {
       await clearPhotos().catch(() => {});
+      try {
+        localStorage.removeItem(HOWTO_KEY);
+      } catch {
+        // ignora
+      }
       S.reset();
       refreshProgress();
       closeAlbum();
@@ -244,6 +345,8 @@ export function setupMapUI(game) {
       $('map-ui').hidden = false;
       refreshProgress();
       showDay(S.defaultDay());
+      startAutoSync();
+      if (!seenHowto()) openHowto();
     },
   };
 }
